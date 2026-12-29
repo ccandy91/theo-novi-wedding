@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theo & Novi — Mobile Gallery Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf8f5;color:#4a0018;font-family:Arial,sans-serif}
+header{text-align:center;padding:26px 16px 18px}h1{font:normal 34px Georgia,serif;margin:0 0 7px}p{font-size:13px;color:#806c68;margin:0}
+main{max-width:1000px;margin:auto;padding:12px 14px 30px}h2{text-align:center;font:normal 22px Georgia,serif;margin:18px 0 12px}
+video{width:100%;height:auto;display:block;border-radius:8px;background:#000;max-height:65vh}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{display:block;border:0;padding:0;background:white;border-radius:7px;overflow:hidden;box-shadow:0 2px 12px #4a001811;text-align:center;color:#4a0018;text-decoration:none}
+.photo img{width:100%;height:auto;display:block;object-fit:contain}.photo span{display:block;padding:10px 5px;font-size:12px}
+footer{text-align:center;color:#806c68;font-size:11px;padding:20px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}main{padding-left:24px;padding-right:24px}}
+</style></head><body>
+<header><h1>Theo & Novi</h1><p>Gallery preview · Video stays playable · Tap a photo to download the original file</p></header>
+<main><h2>Video</h2><video controls playsinline preload="metadata" src="assets/media-01.mp4"></video>
+<h2>Gallery</h2><section class="grid"><a class="photo" href="assets/media-03.jpeg" download="LAP_0185.jpeg"><img src="assets/media-03.jpeg" alt="Theo and Novi photo 1"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-04.jpeg" download="LAP_0358.jpeg"><img src="assets/media-04.jpeg" alt="Theo and Novi photo 2"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-05.jpg" download="LAP_1060.JPG"><img src="assets/media-05.jpg" alt="Theo and Novi photo 3"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-06.jpeg" download="LAP_1613.jpeg"><img src="assets/media-06.jpeg" alt="Theo and Novi photo 4"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-07.jpeg" download="LAP_2052.jpeg"><img src="assets/media-07.jpeg" alt="Theo and Novi photo 5"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-08.jpeg" download="LAP_2587.jpeg"><img src="assets/media-08.jpeg" alt="Theo and Novi photo 6"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-09.jpeg" download="LAP_9423.jpeg"><img src="assets/media-09.jpeg" alt="Theo and Novi photo 7"><span>Tap to download original photo ↓</span></a>
+<a class="photo" href="assets/media-10.jpeg" download="LAP_9598.jpeg"><img src="assets/media-10.jpeg" alt="Theo and Novi photo 8"><span>Tap to download original photo ↓</span></a></section></main>
+<footer>Original photos are displayed without resizing the source files. Only photos can be downloaded; the video is for viewing.</footer>
+</body></html>
