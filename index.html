@@ -467,6 +467,20 @@ try { localStorage.removeItem('theoNoviWeddingWishes'); } catch (e) {}
   }
 }
 </style>
+
+<style id="gallery-mobile-spacing-refinement">
+/* Mobile only: bring adjacent gallery photos visually closer and make each frame fill more of the screen. */
+@media (max-width: 600px) {
+  #gallery .moments-track { gap: 8px !important; column-gap: 8px !important; }
+  #gallery .moment-slide {
+    flex: 0 0 88vw !important;
+    width: 88vw !important;
+    min-width: 88vw !important;
+    margin: 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="intro-cover" id="introCover" role="dialog" aria-label="Wedding invitation cover">
