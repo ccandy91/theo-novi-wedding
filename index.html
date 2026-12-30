@@ -829,6 +829,13 @@ document.addEventListener('DOMContentLoaded', function () {
   const feedback = document.getElementById('wishFeedback');
   const endpoint = '/.netlify/functions/wishes';
   let loading = false;
+  let adminPassword = '';
+  const adminMode = window.location.hash === '#wish-admin';
+
+  if (adminMode) {
+    adminPassword = window.prompt('Admin password:') || '';
+    if (!adminPassword && feedback) feedback.textContent = 'Admin mode not activated.';
+  }
 
   function renderWishes(wishes) {
     if (!list) return;
@@ -844,7 +851,27 @@ document.addEventListener('DOMContentLoaded', function () {
       const article = document.createElement('article'); article.className = 'wish-entry';
       const name = document.createElement('strong'); name.textContent = wish.name || 'Guest';
       const message = document.createElement('p'); message.textContent = wish.message || '';
-      article.appendChild(name); article.appendChild(message); list.appendChild(article);
+      article.appendChild(name); article.appendChild(message);
+      if (adminMode && adminPassword) {
+        const remove = document.createElement('button');
+        remove.type = 'button'; remove.textContent = 'Delete';
+        remove.className = 'wish-admin-delete';
+        remove.style.cssText = 'margin-top:8px;padding:6px 12px;border:1px solid #8b1e2d;border-radius:6px;background:transparent;color:#8b1e2d;cursor:pointer;font:inherit;font-size:12px;';
+        remove.addEventListener('click', async function () {
+          if (!window.confirm('Delete this wish permanently?')) return;
+          remove.disabled = true;
+          try {
+            const response = await fetch(endpoint, { method: 'DELETE', headers: { 'Content-Type': 'application/json', 'x-admin-password': adminPassword }, body: JSON.stringify({ id: wish.id }) });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Unable to delete wish.');
+            await loadWishes(true);
+          } catch (error) {
+            window.alert(error.message || 'Unable to delete wish.'); remove.disabled = false;
+          }
+        });
+        article.appendChild(remove);
+      }
+      list.appendChild(article);
     });
   }
 

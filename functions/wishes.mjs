@@ -20,6 +20,18 @@ export default async (request) => {
       return reply({ wishes });
     }
 
+    if (request.method === 'DELETE') {
+      const configuredPassword = process.env.WISHES_ADMIN_PASSWORD;
+      const suppliedPassword = request.headers.get('x-admin-password') || '';
+      if (!configuredPassword) return reply({ error: 'Admin deletion is not configured.' }, 503);
+      if (suppliedPassword !== configuredPassword) return reply({ error: 'Incorrect admin password.' }, 401);
+      const body = await request.json().catch(() => ({}));
+      const id = typeof body.id === 'string' ? body.id.trim() : '';
+      if (!/^[a-f0-9-]{20,}$/i.test(id)) return reply({ error: 'Invalid wish ID.' }, 400);
+      await store.delete(`wishes/${id}`);
+      return reply({ ok: true });
+    }
+
     if (request.method === 'POST') {
       const body = await request.json();
       const name = typeof body.name === 'string' ? body.name.trim().replace(/\s+/g, ' ') : '';
