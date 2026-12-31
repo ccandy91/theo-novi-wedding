@@ -11,16 +11,32 @@ video{width:100%;height:auto;display:block;border-radius:8px;background:#000;max
 .photo img{width:100%;height:auto;display:block;object-fit:contain}.photo span{display:block;padding:10px 5px;font-size:12px}
 footer{text-align:center;color:#806c68;font-size:11px;padding:20px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}main{padding-left:24px;padding-right:24px}}
-</style></head><body>
-<header><h1>Theo & Novi</h1><p>Gallery preview · Video stays playable · Tap a photo to download the original file</p></header>
+
+    .preview-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+    .preview-lightbox.open{display:flex}.preview-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain}
+    </style></head><body>
+<header><h1>Theo & Novi</h1><p>Gallery preview · Video stays playable · Tap a photo to enlarge</p></header>
 <main><h2>Video</h2><video controls playsinline preload="metadata" src="assets/media-01.mp4"></video>
-<h2>Gallery</h2><section class="grid"><a class="photo" href="assets/media-03.jpeg" download="LAP_0185.jpeg"><img src="assets/media-03.jpeg" alt="Theo and Novi photo 1"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-04.jpeg" download="LAP_0358.jpeg"><img src="assets/media-04.jpeg" alt="Theo and Novi photo 2"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-05.jpg" download="LAP_1060.JPG"><img src="assets/media-05.jpg" alt="Theo and Novi photo 3"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-06.jpeg" download="LAP_1613.jpeg"><img src="assets/media-06.jpeg" alt="Theo and Novi photo 4"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-07.jpeg" download="LAP_2052.jpeg"><img src="assets/media-07.jpeg" alt="Theo and Novi photo 5"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-08.jpeg" download="LAP_2587.jpeg"><img src="assets/media-08.jpeg" alt="Theo and Novi photo 6"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-09.jpeg" download="LAP_9423.jpeg"><img src="assets/media-09.jpeg" alt="Theo and Novi photo 7"><span>Tap to download original photo ↓</span></a>
-<a class="photo" href="assets/media-10.jpeg" download="LAP_9598.jpeg"><img src="assets/media-10.jpeg" alt="Theo and Novi photo 8"><span>Tap to download original photo ↓</span></a></section></main>
-<footer>Original photos are displayed without resizing the source files. Only photos can be downloaded; the video is for viewing.</footer>
-</body></html>
+<h2>Gallery</h2><section class="grid"><a class="photo" href="assets/media-03.jpeg"><img src="assets/media-03.jpeg" alt="Theo and Novi photo 1"></a>
+<a class="photo" href="assets/media-04.jpeg"><img src="assets/media-04.jpeg" alt="Theo and Novi photo 2"></a>
+<a class="photo" href="assets/media-05.jpg"><img src="assets/media-05.jpg" alt="Theo and Novi photo 3"></a>
+<a class="photo" href="assets/media-06.jpeg"><img src="assets/media-06.jpeg" alt="Theo and Novi photo 4"></a>
+<a class="photo" href="assets/media-07.jpeg"><img src="assets/media-07.jpeg" alt="Theo and Novi photo 5"></a>
+<a class="photo" href="assets/media-08.jpeg"><img src="assets/media-08.jpeg" alt="Theo and Novi photo 6"></a>
+<a class="photo" href="assets/media-09.jpeg"><img src="assets/media-09.jpeg" alt="Theo and Novi photo 7"></a>
+<a class="photo" href="assets/media-10.jpeg"><img src="assets/media-10.jpeg" alt="Theo and Novi photo 8"></a></section></main>
+<footer>Original photos are displayed without resizing the source files. Tap any photo to view it larger.</footer>
+
+    <div class="preview-lightbox" id="previewLightbox" aria-label="Enlarged photo"><img alt="Enlarged wedding photo"></div>
+    <script>
+    (function(){
+      const box=document.getElementById('previewLightbox'), large=box.querySelector('img');
+      document.querySelectorAll('.grid .photo img').forEach(img=>{
+        img.style.cursor='zoom-in';
+        img.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();large.src=img.currentSrc||img.src;large.alt=img.alt;box.classList.add('open');});
+      });
+      box.addEventListener('click',()=>{box.classList.remove('open');large.removeAttribute('src');});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){box.classList.remove('open');large.removeAttribute('src');}});
+    })();
+    </script>
+    </body></html>

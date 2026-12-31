@@ -1222,7 +1222,6 @@ document.addEventListener('DOMContentLoaded', function(){
 #photoLightbox .photo-lightbox-panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%;max-height:100%;width:100%;height:100%;gap:16px}
 #photoLightbox .photo-lightbox-image{display:block;max-width:100%;max-height:calc(100% - 76px);width:auto;height:auto;object-fit:contain}
 #photoLightbox .photo-lightbox-close{position:absolute;top: max(4px, env(safe-area-inset-top));right:4px;z-index:2;border:0;border-radius:50%;width:42px;height:42px;background:rgba(255,255,255,.18);color:#fff;font-size:30px;line-height:1;cursor:pointer}
-#photoLightbox .photo-lightbox-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:24px;background:#fff;color:#4A0018;text-decoration:none;font-weight:600;font-size:15px}
 body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
 </style>
 <script id="gallery-photo-lightbox-script">
@@ -1238,20 +1237,16 @@ body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
       <div class="photo-lightbox-panel" role="dialog" aria-modal="true" aria-label="Photo preview">
         <button class="photo-lightbox-close" type="button" aria-label="Close photo">×</button>
         <img class="photo-lightbox-image" alt="Enlarged wedding photo">
-        <a class="photo-lightbox-download" href="#" download>Download photo</a>
       </div>`;
     document.body.appendChild(overlay);
   }
   const image = overlay.querySelector('.photo-lightbox-image');
-  const download = overlay.querySelector('.photo-lightbox-download');
   let lightboxOpen = false;
-  let downloadBusy = false;
   function closeVisualOnly(){
     overlay.classList.remove('is-open');
     document.body.classList.remove('photo-lightbox-active');
     lightboxOpen = false;
     image.removeAttribute('src');
-    download.removeAttribute('href');
   }
   function closeLightbox(){
     if (!lightboxOpen) return;
@@ -1263,8 +1258,6 @@ body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
     if (!source) return;
     image.src = source;
     image.alt = img.alt || 'Wedding photo';
-    download.href = source;
-    download.download = decodeURIComponent(source.split('/').pop().split('?')[0]) || 'wedding-photo.jpg';
     overlay.classList.add('is-open');
     document.body.classList.add('photo-lightbox-active');
     lightboxOpen = true;
@@ -1278,41 +1271,10 @@ body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
   });
   overlay.querySelector('.photo-lightbox-close').addEventListener('click', closeLightbox);
   overlay.querySelector('.photo-lightbox-backdrop').addEventListener('click', closeLightbox);
-  download.addEventListener('click', async function(event){
-    event.preventDefault(); event.stopPropagation();
-    if (downloadBusy || !download.href) return;
-    downloadBusy = true;
-    const originalText = download.textContent;
-    download.textContent = 'Downloading…';
-    const source = image.currentSrc || image.src;
-    const filename = download.download || 'wedding-photo.jpg';
-    try {
-      const response = await fetch(source, { credentials: 'same-origin' });
-      if (!response.ok) throw new Error('Download failed');
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const temp = document.createElement('a');
-      temp.href = objectUrl;
-      temp.download = filename;
-      temp.style.display = 'none';
-      document.body.appendChild(temp);
-      temp.click();
-      temp.remove();
-      setTimeout(function(){ URL.revokeObjectURL(objectUrl); }, 60000);
-    } catch(err) {
-      // Same-origin direct-download fallback; do not navigate the current page.
-      const temp = document.createElement('a');
-      temp.href = source; temp.download = filename; temp.style.display = 'none';
-      document.body.appendChild(temp); temp.click(); temp.remove();
-    } finally {
-      downloadBusy = false;
-      download.textContent = originalText;
-    }
-  });
   window.addEventListener('popstate', function(){ if (lightboxOpen) closeVisualOnly(); });
   gallery.querySelectorAll('.moment-slide img').forEach(function(img){
     img.style.cursor = 'zoom-in';
-    img.setAttribute('title', 'Tap to enlarge and download');
+    img.setAttribute('title', 'Tap to enlarge');
   });
 })();
 </script>
