@@ -490,6 +490,53 @@ try { localStorage.removeItem('theoNoviWeddingWishes'); } catch (e) {}
   }
 }
 </style>
+
+<style id="gallery-final-mobile-compact-uniform">
+@media screen and (max-width:600px) {
+  #gallery .moments-carousel {
+    width:100% !important;
+    overflow:hidden !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+    box-sizing:border-box !important;
+  }
+  #gallery .moments-track {
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    gap:12px !important;
+    column-gap:12px !important;
+    row-gap:0 !important;
+    width:max-content !important;
+    min-width:max-content !important;
+  }
+  #gallery .moment-slide {
+    display:block !important;
+    flex:0 0 42vw !important;
+    width:42vw !important;
+    min-width:42vw !important;
+    max-width:42vw !important;
+    height:auto !important;
+    aspect-ratio:2 / 3 !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  #gallery .moment-slide img {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    object-fit:cover !important;
+    object-position:center center !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="intro-cover" id="introCover" role="dialog" aria-label="Wedding invitation cover">
@@ -1299,20 +1346,6 @@ body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
 
 
 
-<style id="gallery-mobile-extra-tight-spacing">
-@media (max-width:600px){
-  #gallery .moments-track{
-    gap:16px !important;
-    column-gap:16px !important;
-    justify-content:flex-start !important;
-    align-content:center !important;
-  }
-  #gallery .moment-slide{
-    margin-left:0 !important;
-    margin-right:0 !important;
-  }
-}
-</style>
 
 
 
@@ -1321,76 +1354,11 @@ body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
 
 
 
-<style id="gallery-mobile-portrait-4x5">
-@media screen and (max-width: 600px) {
-  #gallery .moments-track {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    gap: 12px !important;
-    column-gap: 12px !important;
-    row-gap: 0 !important;
-    width: max-content !important;
-  }
-  #gallery .moment-slide {
-    flex: 0 0 76vw !important;
-    width: 76vw !important;
-    min-width: 76vw !important;
-    max-width: 76vw !important;
-    height: auto !important;
-    aspect-ratio: 4 / 5 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  #gallery .moment-slide img {
-    width: 100% !important;
-    height: 100% !important;
-    aspect-ratio: 4 / 5 !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-  }
-}
-/* Opened photos retain their complete original proportions. */
-#photoLightbox img {
-  object-fit: contain !important;
-}
-</style>
+
+
 
 </body>
-<style id="gallery-final-mobile-portrait-4x5">
-@media screen and (max-width:600px) {
-  #gallery .moments-track {
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    justify-content:flex-start !important;
-    align-items:center !important;
-    gap:12px !important;
-    column-gap:12px !important;
-    row-gap:0 !important;
-  }
-  #gallery .moment-slide {
-    box-sizing:border-box !important;
-    flex:0 0 76vw !important;
-    width:76vw !important;
-    min-width:76vw !important;
-    max-width:76vw !important;
-    height:auto !important;
-    aspect-ratio:4 / 5 !important;
-    margin:0 !important;
-    overflow:hidden !important;
-  }
-  #gallery .moment-slide img {
-    display:block !important;
-    width:100% !important;
-    height:100% !important;
-    aspect-ratio:4 / 5 !important;
-    object-fit:cover !important;
-    object-position:center center !important;
-  }
-}
-</style>
+
 
 </html>
 
