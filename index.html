@@ -1279,6 +1279,37 @@ body.photo-lightbox-active{overflow:hidden!important;touch-action:pan-y}
 })();
 </script>
 
+
+<style id="locked-gallery-photo-frame-4x6">
+/* LOCKED: every gallery photo frame uses the same 4:6 portrait proportion. */
+#gallery .moments-track .moment-slide{
+  box-sizing:border-box !important;
+  flex:0 0 min(62vw,240px) !important;
+  width:min(62vw,240px) !important;
+  min-width:min(62vw,240px) !important;
+  height:auto !important;
+  aspect-ratio:2 / 3 !important;
+  overflow:hidden !important;
+}
+#gallery .moments-track .moment-slide img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  aspect-ratio:2 / 3 !important;
+  object-fit:cover !important;
+  object-position:center !important;
+}
+@media(max-width:600px){
+  #gallery .moments-track .moment-slide{
+    flex-basis:min(62vw,210px) !important;
+    width:min(62vw,210px) !important;
+    min-width:min(62vw,210px) !important;
+    height:auto !important;
+    aspect-ratio:2 / 3 !important;
+  }
+}
+</style>
+
 </body></html>
 
 <style>.cover-topline,.cover-bottomline,.cover-instruction{display:none!important}.cover-card{background:transparent;box-shadow:none}.cover-art{width:100%;height:100%;object-fit:fill}.seal-button{top:50.5%;width:30%;height:23%;}</style>
